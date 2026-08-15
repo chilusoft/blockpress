@@ -2,92 +2,77 @@
 
 **Repository:** https://github.com/chilusoft/blockpress
 
-Standalone block-based CMS extracted from the TrustStar site content system. Think **WordPress architecture** with a modern React stack:
+Standalone block-based CMS with a WordPress-style architecture: public site, admin dashboard, REST API, pages, articles, media, and contact forms.
 
 | WordPress | Blockpress |
 |-----------|------------|
 | Public theme | React public site (`/`, `/about`, `/articles`, …) |
-| wp-admin | React admin dashboard (`/admin`) |
+| wp-admin | Admin dashboard (`/admin`) |
 | REST API | Django REST API (`/api/cms/…`) |
-| Posts & pages | Articles, pages (JSON block content) |
-| Media library | Uploads with admin media manager |
-| Comments/forms | Contact inquiries inbox |
+| Posts & pages | Articles + block-based pages |
+| Media library | Admin media uploads |
+| Contact forms | Inquiries inbox |
+
+## Install Blockpress
+
+**New to Blockpress?** Start here:
+
+1. **[INSTALL.md](INSTALL.md)** — full installation guide  
+2. **[readme.html](readme.html)** — same guide in your browser  
+3. **`install.sh`** — automated setup (like WordPress’s famous 5-minute install)
+
+```bash
+git clone https://github.com/chilusoft/blockpress.git
+cd blockpress
+chmod +x install.sh start.sh
+./install.sh
+./start.sh
+```
+
+**Download a bundle:** [GitHub Releases](https://github.com/chilusoft/blockpress/releases) — unzip, then run `./install.sh`.
+
+Default admin after install: **`admin@blockpress.local`** / **`admin1234`**
 
 ## Features
 
-- **Block editor** — sections, grid rows, resizable columns, rich text (TipTap)
-- **Live page preview** in admin while editing
-- **Articles** with visual editor and public article pages
-- **Podcasts**, **media library**, **contact inquiries**
-- **JWT auth** for admin (staff users)
-- **PostgreSQL** storage
-
-## Quick start
-
-### 1. Database
-
-```bash
-cd blockpress
-docker compose up -d
-```
-
-Postgres runs on **port 5435** (`blockpress` / `blockpress`).
-
-### 2. Backend
-
-```bash
-cd backend
-python3 -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py seed_site
-python manage.py runserver 127.0.0.1:8002
-```
-
-Demo admin: **`admin@blockpress.local`** / **`admin1234`**
-
-### 3. Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-- **Public site:** http://127.0.0.1:5180/
-- **Admin:** http://127.0.0.1:5180/admin/login
+- Block editor — sections, grid rows, resizable columns, TipTap rich text
+- Live page preview in admin
+- Articles, podcasts, media library, contact inquiries
+- JWT auth for staff users
+- PostgreSQL storage
 
 ## Project layout
 
 ```
 blockpress/
-├── backend/                 # Django REST API (cms app only)
-│   ├── blockpress/          # project settings
-│   └── cms/                 # models, views, admin API
-├── frontend/                # React (public + admin SPA)
-│   └── src/
-│       ├── admin/           # dashboard pages
-│       ├── public/          # theme / public routes
-│       ├── components/cms/  # block editor + renderer
-│       └── services/        # API clients
-└── docker-compose.yml
+├── install.sh           # Automated installer
+├── start.sh             # Start backend + frontend locally
+├── INSTALL.md           # Installation guide
+├── readme.html          # Browser-friendly install guide
+├── backend/             # Django REST API
+├── frontend/            # React admin + public site
+└── docker-compose.yml   # PostgreSQL
 ```
 
 ## API (public)
 
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/api/cms/pages/` | Published pages list |
+| GET | `/api/cms/pages/` | Published pages |
 | GET | `/api/cms/pages/:slug/` | Page content |
 | GET | `/api/cms/articles/` | Published articles |
 | POST | `/api/cms/inquiries/` | Contact form |
 
 Admin endpoints under `/api/cms/admin/…` require `Authorization: Bearer <token>`.
 
-## Origin
+## Build a release bundle
 
-Extracted from [TrustStar](https://github.com/chilusoft/truststar) (`/home/chilusoft/tsar`). TrustStar-specific concepts (passports, institutions, document signing) were removed. Page slugs are free-form instead of fixed marketing routes.
+```bash
+chmod +x scripts/build-release.sh
+./scripts/build-release.sh 0.1.0
+# Creates dist/blockpress-0.1.0.zip
+```
 
 ## License
 
-Same as the parent TrustStar project.
+[MIT](LICENSE)

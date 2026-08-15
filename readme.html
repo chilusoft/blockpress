@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blockpress — Installation</title>
+  <style>
+    :root { --navy: #0a1628; --gold: #d97706; --muted: #64748b; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      line-height: 1.6;
+      color: var(--navy);
+      background: #eef2f6;
+    }
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 2.5rem 1.5rem;
+    }
+    header h1 { margin: 0 0 0.5rem; font-size: 2rem; }
+    header p { margin: 0; opacity: 0.85; max-width: 40rem; }
+    main {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgb(10 22 40 / 8%);
+    }
+    h2 { margin-top: 0; font-size: 1.25rem; }
+    code, pre {
+      background: #f1f5f9;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    code { padding: 0.15rem 0.4rem; }
+    pre { padding: 1rem; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+    th { color: var(--muted); font-weight: 600; }
+    a { color: var(--gold); }
+    .steps { counter-reset: step; list-style: none; padding: 0; }
+    .steps li { counter-increment: step; margin-bottom: 1rem; padding-left: 2.5rem; position: relative; }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 999px;
+      background: var(--navy);
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Blockpress</h1>
+    <p>Standalone block-based CMS — installation guide (WordPress-style).</p>
+  </header>
+  <main>
+    <div class="card">
+      <h2>Requirements</h2>
+      <table>
+        <tr><th>Software</th><th>Notes</th></tr>
+        <tr><td>Docker</td><td>PostgreSQL database</td></tr>
+        <tr><td>Python 3.10+</td><td>Django REST API</td></tr>
+        <tr><td>Node.js 18+</td><td>React admin &amp; public site</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Famous 5-minute install</h2>
+      <ol class="steps">
+        <li>Unzip Blockpress or clone from <a href="https://github.com/chilusoft/blockpress">GitHub</a>.</li>
+        <li>Open a terminal in the project folder.</li>
+        <li>Run the installer:</li>
+      </ol>
+      <pre>chmod +x install.sh
+./install.sh</pre>
+      <ol class="steps" start="4">
+        <li>Start the site:</li>
+      </ol>
+      <pre>./start.sh</pre>
+    </div>
+
+    <div class="card">
+      <h2>Sign in</h2>
+      <table>
+        <tr><th>URL</th><th>Purpose</th></tr>
+        <tr><td><a href="http://127.0.0.1:5180/">http://127.0.0.1:5180/</a></td><td>Public site</td></tr>
+        <tr><td><a href="http://127.0.0.1:5180/admin/login">http://127.0.0.1:5180/admin/login</a></td><td>Admin dashboard</td></tr>
+      </table>
+      <p><strong>Default admin:</strong> <code>admin@blockpress.local</code> / <code>admin1234</code></p>
+      <p>Change this password after your first login.</p>
+    </div>
+
+    <div class="card">
+      <h2>More help</h2>
+      <ul>
+        <li><a href="INSTALL.md">INSTALL.md</a> — full installation &amp; troubleshooting</li>
+        <li><a href="README.md">README.md</a> — features &amp; API overview</li>
+        <li><a href="https://github.com/chilusoft/blockpress/releases">Release downloads</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

@@ -144,7 +144,7 @@ const emptyArticle = (): CmsAdminArticle => ({
   category: 'General',
   title: 'New insight article',
   excerpt: 'Write a short summary that appears in listings and the article header.',
-  author: 'TrustStar',
+  author: 'Editor',
   read_time: '5 min read',
   accent: 'from-navy-900 via-navy-700 to-blue-700',
   image_url: '',

@@ -125,11 +125,11 @@ export function createPageBlock(type: CmsBlockType = 'section'): CmsPageBlock {
       type,
       cta: {
         title: 'Ready to get started?',
-        description: 'Talk to the TrustStar team about your corridor and institution type.',
-        primary_label: 'Request demo',
+        description: 'Add a call to action for your visitors.',
+        primary_label: 'Get started',
         primary_to: '/contact',
-        secondary_label: 'Sign in',
-        secondary_to: '/login',
+        secondary_label: 'Admin',
+        secondary_to: '/admin',
       },
     };
   }

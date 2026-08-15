@@ -39,63 +39,19 @@ function normalizeCta(data: Record<string, unknown>) {
   const c = cta as Record<string, unknown>;
   if (c.primary_label == null && c.label != null) c.primary_label = c.label;
   if (c.primary_to == null && c.to != null) c.primary_to = c.to;
-  if (c.secondary_label == null) c.secondary_label = 'Sign in';
-  if (c.secondary_to == null) c.secondary_to = '/login';
+  if (c.secondary_label == null) c.secondary_label = 'Admin';
+  if (c.secondary_to == null) c.secondary_to = '/admin';
 }
 
-/** Align legacy/seed CMS JSON with the field paths used by public page components. */
+/** Normalize CMS JSON for block rendering and legacy field paths. */
 export function normalizeCmsPageData(slug: string, data: Record<string, unknown>): Record<string, unknown> {
   const next = clone(data);
   ensureHero(next);
   normalizeCta(next);
 
   if (slug === 'about') {
-    if (!next.intro && next.mission) {
-      next.intro = { paragraph1: next.mission, paragraph2: '' };
-    }
-    if (!next.principles_title) next.principles_title = 'Operating principles';
+    if (!next.principles_title) next.principles_title = 'Principles';
     normalizePrinciples(next);
-  }
-
-  if (slug === 'developers') {
-    if (!next.principles_title) next.principles_title = 'Integration principles';
-    normalizePrinciples(next);
-  }
-
-  if (slug === 'how-it-works') {
-    if (!next.stats_section) {
-      next.stats_section = {
-        eyebrow: 'Why reusable trust matters',
-        title: 'Paperwork still consumes global trade',
-        description:
-          'Independent research cited in the TrustStar investor deck shows the scale of repeated verification and document delay.',
-      };
-    }
-    if (Array.isArray(next.stats)) {
-      const statsSection = (next.stats_section ?? {}) as Record<string, unknown>;
-      if (!statsSection.stats) statsSection.stats = next.stats;
-      next.stats_section = statsSection;
-    }
-  }
-
-  if (slug === 'products' && !next.cta) {
-    next.cta = {
-      title: 'See the products in your corridor',
-      description:
-        'We’ll walk through Passport issuance, verification APIs, exchange discovery, and monitoring for your institution type.',
-      primary_label: 'Request demo',
-      secondary_label: 'How it works',
-    };
-  }
-
-  if (slug === 'solutions' && !next.cta) {
-    next.cta = {
-      title: 'Match TrustStar to your institution',
-      description:
-        'Tell us whether you issue identity, finance trade, procure, insure, or oversee corridors — we’ll tailor the walkthrough.',
-      primary_label: 'Request demo',
-      secondary_label: 'View products',
-    };
   }
 
   const blocks = normalizePageBlocks(next);

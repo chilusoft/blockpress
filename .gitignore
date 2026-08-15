@@ -25,3 +25,6 @@ frontend/.env
 # Env secrets
 .env
 .env.local
+
+# Release artifacts
+dist/
