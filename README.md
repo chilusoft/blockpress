@@ -1,5 +1,7 @@
 # Blockpress
 
+**Repository:** https://github.com/chilusoft/blockpress
+
 Standalone block-based CMS extracted from the TrustStar site content system. Think **WordPress architecture** with a modern React stack:
 
 | WordPress | Blockpress |
