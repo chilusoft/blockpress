@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: blockpress-pg
+    environment:
+      POSTGRES_DB: blockpress
+      POSTGRES_USER: blockpress
+      POSTGRES_PASSWORD: blockpress
+    ports:
+      - "5435:5432"
+    volumes:
+      - blockpress_pgdata:/var/lib/postgresql/data
+
+volumes:
+  blockpress_pgdata:
